@@ -6,7 +6,7 @@ Read the current [authentication guide](https://docs.tradeit.app/sdk/authenticat
 
 Multi-user partner integrations use a registered confidential client and each user's OAuth grant. A user-created API key is an alternative for personal server-side API use, not a substitute for every partner user's authorization. Keep credentials in the server environment or secret manager.
 
-For standard OAuth, discover endpoints from `https://tradeit.app/.well-known/oauth-authorization-server`. Portal creation instead uses `POST https://api.tradeit.app/api/portal` and returns `issuer` and `tokenEndpoint`; there is no portal discovery extension. Retain the trusted issuer and token endpoint with the attempt. Do not derive an arbitrary fetch target from an event's `issuer` or mix alpha credentials with production endpoints.
+For standard OAuth, discover endpoints from `https://tradeit.app/.well-known/oauth-authorization-server`. Portal creation instead uses `POST https://api.tradeit.app/api/portal` and returns `issuer` and `tokenEndpoint`; there is no portal discovery extension. Retain the trusted issuer and token endpoint with the attempt. Do not derive an arbitrary fetch target from an event's `issuer`.
 
 ## PKCE and state
 

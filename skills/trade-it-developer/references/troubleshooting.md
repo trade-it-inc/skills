@@ -24,7 +24,7 @@ Follow the failed boundary. Record HTTP status, request/event type, expiry, and 
 
 ## Local development
 
-`localhost` and `127.0.0.1`, or two different ports, are different origins. Use the exact registered harness origin. If brokerage polling calls an alpha API from a local frontend, inspect that API's CORS response; a successful brokerage callback does not make a blocked polling request succeed.
+`localhost` and `127.0.0.1`, or two different ports, are different origins. Use the exact registered harness origin. If brokerage polling calls the Trade It API from a local frontend, inspect the API's CORS response; a successful brokerage callback does not make a blocked polling request succeed.
 
 A browser autofill stack that reports blocked cross-origin frame access during input focus can be separate from an OAuth/network failure. Inspect the actual thrown operation and whether verification proceeds. Partner sites and Trade It remain cross-origin in production; do not attempt parent document access as the event transport.
 

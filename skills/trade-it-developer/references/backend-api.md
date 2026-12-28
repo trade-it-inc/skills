@@ -26,7 +26,7 @@ The JSON body is the operation result itself, not a generic `result` wrapper. Re
 | `get_accounts` | `{}`; optional refresh where supported | List of entries containing `account`, `brokerage_metadata`, and `connection` | [Accounts](https://docs.tradeit.app/api/get-accounts) |
 | `get_holdings` | `account_id`; optional `refresh` | Holdings list | [Holdings](https://docs.tradeit.app/api/get-holdings) |
 | `get_trades` | Documented filters, cursor/limit, optional refresh | Object containing `trades` and pagination state | [Trades](https://docs.tradeit.app/api/get-trades) |
-| `create_trade` | `symbol`, `amount`, `unit`, `buy_or_sell`, order fields, chosen `account_id` | Trade | [Stock/crypto creation](https://docs.tradeit.app/api/create-trade) |
+| `create_trade` | `symbol`, `amount`, `unit`, `buy_or_sell`, order fields, chosen `account_id` | Trade | [Stock, crypto, and futures creation](https://docs.tradeit.app/api/create-trade) |
 | `create_options_trade` | Underlying `symbol`, `legs`, direction/order fields, chosen `account_id` | Trade | [Options creation](https://docs.tradeit.app/api/create-options-trade) |
 | `execute_trade` | `trade_id` from the reviewed trade's `id` | Updated trade | [Execution](https://docs.tradeit.app/api/execute-trade) |
 | `cancel_trade` | `trade_id` | Updated trade | [Cancellation](https://docs.tradeit.app/api/cancel-trade) |
@@ -82,6 +82,12 @@ Check the returned status. Accounts configured for automatic execution can submi
 Display the returned account, instrument, action, quantities, order type, price conditions, and options legs. Execute only after the user approves that specific order, using its returned `id` as `params.trade_id`. Do not execute a changed order using approval for an earlier draft.
 
 An accepted/submitted order is not necessarily filled. Use `get_trades` or signed final-state webhooks to reconcile its status. Cancellation can be a brokerage request rather than instantaneous completion; display the returned state. If a write times out, reconcile the known order before retrying; do not assume that an uncertain response means no order was placed.
+
+## Futures orders
+
+Use `create_trade` for outright futures with `unit: "contracts"` and a whole positive `amount`. `symbol: "/MES"` selects the active month; a dated symbol such as `/MESZ26` selects December 2026. Choose a futures-capable account from `get_accounts`. See the [asset API](https://docs.tradeit.app/models/asset) for delivery months and brokerage quotes.
+
+The separate **Always Confirm Futures** setting controls futures auto-execution. Keep it enabled for a draft-first flow and inspect the returned status before executing. Review the selected month, account, side, quantity, and prices with the user before any potentially submitting call.
 
 ## Failure handling
 

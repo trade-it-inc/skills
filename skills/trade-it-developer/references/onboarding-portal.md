@@ -35,7 +35,7 @@ sequenceDiagram
 
 From an authenticated partner backend, generate random state and a PKCE verifier. Store the verifier, state, and attempt expiry against the partner's signed-in user. The challenge is the base64url SHA-256 digest of the verifier, using PKCE `S256`.
 
-Use the generation and token-storage rules in [oauth.md](oauth.md). Keep environment-specific API URLs and credentials together; do not mix alpha and production. Portal creation uses the fixed API endpoint below, not an OAuth discovery extension. The response supplies the issuer and token endpoint needed for exchange.
+Use the generation and token-storage rules in [oauth.md](oauth.md). Portal creation uses the fixed API endpoint below, not an OAuth discovery extension. The response supplies the issuer and token endpoint needed for exchange.
 
 Send the following JSON to the API with Basic authentication. Form-encode the client ID and secret individually, join them with `:`, and base64-encode the result. The client ID comes from these credentials, not the JSON body.
 

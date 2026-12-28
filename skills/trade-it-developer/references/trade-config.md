@@ -7,6 +7,7 @@ Use this reference for `tradeIt.openTrade({ launch: { mode: 'trade', url, config
 | Family | Required | Additional fields |
 | --- | --- | --- |
 | Simple stock/crypto | `ticker` | `tradeType: TradeType.Simple`, `action`, `amount`, `unit`, order fields, optional Buy exit triggers |
+| Outright futures | `ticker` with a slash-prefixed root | `tradeType: TradeType.Simple`, whole `amount`, `unit: TradeUnit.Contracts`, optional `contract` delivery code, order fields |
 | Single-/multi-leg options | `ticker`, `tradeType: TradeType.MultiLeg`, `legs` | `direction` and compatible order fields |
 
 Common order fields are `orderType`, `limitPrice`, `stopPrice`, `timeInForce`, and optional `referral`. Use the published enums from `@trade-it/react`; do not mix compact URL keys (`ot`, `lp`) or REST snake_case (`order_type`, `limit_price`) into `launch.config`.
@@ -31,6 +32,12 @@ const config = {
 `TradeUnit.Dollars` makes amount a notional value; `TradeUnit.Shares` makes it units. Confirm fractional/notional support for the selected brokerage rather than assuming every account accepts both.
 
 Use `OrderType.Limit` with `limitPrice`, `OrderType.Stop` with `stopPrice`, and `OrderType.StopLimit` with both. Brokerage support also determines available time-in-force values. Prefill remains a reviewable order configuration, not authority to execute.
+
+## Futures
+
+Use `ticker: '/MES'`, `TradeType.Simple`, a whole positive `amount`, and `TradeUnit.Contracts`. Omit `contract` to select the active month when the modal opens, or set a delivery code such as `contract: 'Z26'` for December 2026. Use an eligible futures-enabled account from the current [brokerage coverage](https://docs.tradeit.app/brokerages). Futures quotes come from that brokerage; the quoted price is not the account margin requirement.
+
+For direct Trade Links, the same product uses `/t/-MES?u=contracts&a=1`; add `fc=Z26` to select a month. Let the SDK serialize typed configuration rather than manually replacing the slash in `ticker`.
 
 ## Attached exits
 
