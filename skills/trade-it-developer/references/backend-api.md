@@ -83,6 +83,10 @@ Display the returned account, instrument, action, quantities, order type, price 
 
 An accepted/submitted order is not necessarily filled. Use `get_trades` or signed final-state webhooks to reconcile its status. Cancellation can be a brokerage request rather than instantaneous completion; display the returned state. If a write times out, reconcile the known order before retrying; do not assume that an uncertain response means no order was placed.
 
+## Tickers
+
+Write `symbol` as `TSLA` or `BRK.B` for stocks and funds, `BTC/USD` for crypto, and `/MES` for futures. Other formats return `422`. If an option contract includes its root, it must match `symbol`. See [ticker format](https://docs.tradeit.app/api/create-trade#ticker-format).
+
 ## Futures orders
 
 Use `create_trade` for outright futures with `unit: "contracts"` and a whole positive `amount`. `symbol: "/MES"` selects the active month; a dated symbol such as `/MESZ26` selects December 2026. Choose a futures-capable account from `get_accounts`. See the [asset API](https://docs.tradeit.app/models/asset) for delivery months and brokerage quotes.

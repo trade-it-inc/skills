@@ -10,6 +10,8 @@ Use this reference for `tradeIt.openTrade({ launch: { mode: 'trade', url, config
 | Outright futures | `ticker` with a slash-prefixed root | `tradeType: TradeType.Simple`, whole `amount`, `unit: TradeUnit.Contracts`, optional `contract` delivery code, order fields |
 | Single-/multi-leg options | `ticker`, `tradeType: TradeType.MultiLeg`, `legs` | `direction` and compatible order fields |
 
+Write `ticker` as `TSLA` or `BRK.B` for stocks and funds, and `BTC/USD` for crypto.
+
 Common order fields are `orderType`, `limitPrice`, `stopPrice`, `timeInForce`, and optional `referral`. Use the published enums from `@trade-it/react`; do not mix compact URL keys (`ot`, `lp`) or REST snake_case (`order_type`, `limit_price`) into `launch.config`.
 
 ## Simple order
